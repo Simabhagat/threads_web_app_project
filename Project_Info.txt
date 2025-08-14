@@ -1,0 +1,23 @@
+threads v1.0.0:
+-> users can sign up 
+-> users can log in 
+-> users can create a post 
+{
+    post header
+    post body
+}
+-> users can comment to a post and reply to a comment
+-> users can delete a post
+-> users can view list of post
+
+entity:
+users - user_id, user_name, user_email, user_bio, user_gender
+posts - 
+    post_id, user_id , post_title,  post_body, post_timeStamp
+comments -
+    comment_id, post_id, user_id, comment_body, comment_timeStamp , reply_object
+    {
+        reply_id, user_id, reply_body, reply_timeStamp
+    }
+
+relation -> 1:n
