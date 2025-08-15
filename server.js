@@ -4,10 +4,10 @@ import db from "./db/connection.js"
 
 dotenv.config(); //loads env variables from .env to be used by code
 
-const app = express()
+const app = express() //app is an instance of express
 const port = 3000
 
-app.get('/', (req,res) => {
+app.get('/home', (req,res) => {
     res.send('Hello World!')
 })
 
