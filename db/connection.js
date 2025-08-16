@@ -1,21 +1,30 @@
-// code snippet creates a global database object that the other server componenets can resuse
-
-import { MongoClient } from "mongodb";
+import mongoose from "mongoose";
 import dotenv from "dotenv";
 
+//load environmental variables
 dotenv.config();
+console.log("jhhh")
+const connectionString = process.env.ATLAS_URI;
+console.log(connectionString)
+const isConnected = false;
 
-const connectionString = process.env.ATLAS_URI || "";
-const client = new MongoClient(connectionString)
+const connectdb = () => {
+    console.log("test");
+    if (isConnected) {
+        return mongoose.connection;
+    }
+    else {
+        let conn =  mongoose.connect(connectionString).then(() => {
+            console.log("connection successfull, ", mongoose.connection.name)
+        }).catch((err) => {
+            console.log("error connecting to mongodb", err);
+        })
+        
+    console.log(conn)
+    return conn;
+    }
 
-let conn;
 
-try {
-    conn = await client.connect();
-    console.log(1);
-} catch(e) {
-    console.error(e);
 }
 
-let db = conn.db("threads");
-export default db;
+export default connectdb;
